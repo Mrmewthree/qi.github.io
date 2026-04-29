@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | HR Portal</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            overflow: hidden;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 3rem;
+            border-radius: 2rem;
+            text-align: center;
+        }
+
+        .login-header {
+            margin-bottom: 2.5rem;
+        }
+
+        .login-header h1 {
+            font-size: 2rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: var(--text-muted);
+        }
+
+        .login-logo {
+            width: 64px;
+            height: 64px;
+            background: var(--primary);
+            border-radius: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        .demo-credentials {
+            margin-top: 2rem;
+            padding: 1rem;
+            border-radius: 1rem;
+            background: rgba(99, 102, 241, 0.05);
+            font-size: 0.875rem;
+            text-align: left;
+        }
+
+        .demo-credentials code {
+            background: rgba(0,0,0,0.05);
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.4rem;
+        }
+
+        #login-error {
+            color: var(--danger);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card glass animate-fade-in">
+        <div class="login-logo">HR</div>
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Please enter your details</p>
+        </div>
+
+        <form id="login-form">
+            <div id="login-error">Invalid email or password</div>
+            
+            <div class="input-group" style="text-align: left;">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" class="input-field" placeholder="name@company.com" required>
+            </div>
+
+            <div class="input-group" style="text-align: left;">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="input-field" placeholder="••••••••" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+        </form>
+
+        <div class="demo-credentials">
+            <p style="font-weight: 600; margin-bottom: 0.5rem;">Demo Credentials:</p>
+            <p>Admin: <code>admin@hr.com</code> / <code>admin</code></p>
+            <p>Employee: <code>emp@hr.com</code> / <code>emp</code></p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        // Initial check
+        window.HR_AUTH.checkAuth();
+
+        const form = document.getElementById('login-form');
+        const errorMsg = document.getElementById('login-error');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const result = window.HR_AUTH.login(email, password);
+            if (result.success) {
+                const target = result.user.role === 'admin' ? 'admin-dashboard.html' : 'employee-dashboard.html';
+                window.location.href = target;
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
